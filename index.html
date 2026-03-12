@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.B.2. EJERCICIOS BÁSICOS DE JAVASCRIPT</title>
+</head>
+<body>
+
+    <h1 style="color: blue;">4.B.2. EJERCICIOS BÁSICOS DE JAVASCRIPT</h1>
+
+    <p>Pide un número y di si está entre 10 y 20 (inclusive), usando una sola condición con &&.</p>
+    <p><button onclick="validarRango()">Validador de Rango</button></p>
+
+    <p>Crea un array con 5 nombres. Pide un nombre al usuario y, usando un bucle for, di si ese nombre está en la lista.</p>
+    <p><button onclick="buscadorArray()">Buscador en Array</button></p>
+
+    <p>Pide números al usuario hasta que introduzca un 0. Al final, muestra la suma total de todos los números introducidos.</p>
+    <p><button onclick="acumulador()">Acumulador</button></p>
+
+    <p>Pide una palabra y utiliza un bucle for para mostrarla letra por letra en orden inverso (del final al principio).</p>
+    <p><button onclick="inversorStrings()">Inversor de Strings</button></p>
+
+    <p>Crea un array con números del 1 al 10. Recórrelo y solo muestra con alert aquellos que sean pares.</p>
+    <p><button onclick="filtradoPares()">Filtrado de Pares</button></p>
+
+    <p>Crea un sistema que pida una clave. El usuario tiene solo 3 intentos. Si falla los 3, el programa se bloquea.</p>
+    <p><button onclick="loginIntentos()">Login con Intentos</button></p>
+
+    <p>Pide un número y dibuja en consola una línea de asteriscos de esa longitud (ej: si pide 4, muestra ****)</p>
+    <p><button onclick="generadorPatrones()">Generador de Patrones</button></p>
+
+    <p>Pide al usuario que introduzca 5 números, guárdalos en un array y luego encuentra el mayor de ellos.</p>
+    <p><button onclick="maxLista()">Máximo de una lista</button></p>
+
+    <p>Pide una frase y cuenta cuántas letras "a" contiene.</p>
+    <p><button onclick="cuentaLetras()">Contador de Vocales</button></p>
+
+    <script type="text/javascript">
+
+        function validarRango() {
+
+            let num = parseInt(prompt("Dime un número"));
+
+            if ( num >= 10 && num <= 20) {
+                alert("Sí está entre 10 y 20");
+            } else {
+                alert("No está entre 10 y 20");
+            }
+        }
+
+        function buscadorArray() {
+
+            let nombres = ["Ana", "Julen", "Markel", "Unai", "Naia"];
+            let opcion = prompt( "Dime un nombre (Lista cargada: Ana, Julen, Markel, Unai, Naia)" );
+            let encontrado = false;
+
+            for ( let i = 0; i < nombres.length; i++ ) {
+                if (nombres[i] == opcion) {
+                    encontrado = true;
+                    break;
+                }
+            }
+
+            if ( encontrado ) {
+                alert( opcion + " SÍ está en la lista" );
+            } else {
+                alert( opcion + " NO está en la lista" );
+            }
+        }
+
+        function acumulador() {
+
+            let suma = 0;
+            let numero;
+
+            for ( ; ; ) {
+                numero = prompt( "Dime un número (0 para terminar)" );
+                if (numero == 0) {
+                    break;
+                }
+                suma = suma + parseInt(numero);
+            }
+
+            alert( "La suma total es " + suma );
+        }
+
+        function inversorStrings() {
+
+            let palabra = prompt( "Dime una palabra" );
+            let resultado = "";
+
+            for ( let i = palabra.length - 1; i >= 0; i-- ) {
+                resultado = resultado + palabra[i];
+            }
+
+            alert( "La palabra '" + palabra + "' invertida es '" + resultado + "'" );
+        }
+
+        function filtradoPares() {
+
+            let numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+            for (let i = 0; i < numeros.length; i++) {
+                if (numeros[i] % 2 == 0) {
+                    alert("Números pares: " + numeros[i]);
+                }
+            }
+        }
+
+        function loginIntentos() {
+
+            let claveCorrecta = "1234";
+            let intentos = 3;
+            let claveUsuario;
+
+            for (let i = 0; i < intentos; i++) {
+                claveUsuario = prompt("Introduce la clave (intento " + (i + 1) + " de " + intentos + ")");
+
+                if (claveUsuario != claveCorrecta && i < intentos - 1) {
+                    alert("No es correcta, inténtalo de nuevo.");
+                }
+
+                if (claveUsuario != claveCorrecta && i == intentos - 1) {
+                    alert("Has agotado tus intentos. El programa se ha bloqueado. Correcto: 1234");
+                }
+
+                if (claveUsuario == claveCorrecta) {
+                    alert("¡Bienvenido a mi página!");
+                    break;
+                }
+            }
+        }
+
+        function generadorPatrones() {
+
+            let numero = prompt( "Dime un número" );
+            let resultado = "";
+
+            for (let i = 0; i < numero; i++) {
+                resultado = resultado + "*";
+            }
+
+            alert( resultado );
+        }
+
+        function maxLista() {
+
+            let max;
+            let num;
+
+            for (let i = 1; i <= 5; i++) {
+                num = parseInt( prompt( "Dime el número " + i + " de 5" ) );
+
+                if ( i == 1 ) {
+                    max = num;
+                }
+
+                if ( num > max ) {
+                    max = num;
+                }
+            }
+
+            alert("El número máximo es: " + max);
+        }
+
+        function cuentaLetras() {
+
+            let frase = prompt( "Dime una frase" );
+            let contador = 0;
+
+            for (let i = 0; i < frase.length; i++) {
+                if (frase[i] == "a" || frase[i] == "A") {
+                    contador = contador + 1;
+                }
+            }
+
+            alert( "La frase contiene " + contador + " letras (a), minúsculas o mayúsculas" );
+        }
+
+    </script>
+    
+</body>
+</html>
